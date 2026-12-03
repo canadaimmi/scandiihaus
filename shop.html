@@ -34,8 +34,6 @@
             <a href="shop.html?cat=barrel-saunas,cabin-saunas">All Saunas</a>
             <a href="shop.html?cat=barrel-saunas">Barrel Saunas</a>
             <a href="shop.html?cat=cabin-saunas">Cabin Saunas</a>
-            <a href="shop.html?cat=chairs">Chairs</a>
-            <a href="shop.html?cat=services">Custom Builds</a>
           </div>
           <div class="mega__col">
             <h4>Shop by Size</h4>
@@ -56,8 +54,6 @@
         </div>
       </li>
       <li><a class="nav__link" href="shop.html?cat=hot-tubs">Hot Tubs</a></li>
-      <li><a class="nav__link" href="shop.html?cat=chairs">Chairs</a></li>
-      <li><a class="nav__link" href="shop.html?cat=services">Services</a></li>
       <li><a class="nav__link" href="about.html">Our Story</a></li>
       <li><a class="nav__link" href="contact.html">Contact</a></li>
     </ul>
@@ -90,8 +86,6 @@
         <label><input type="checkbox" class="f-cat" value="barrel-saunas"> Barrel Saunas</label>
         <label><input type="checkbox" class="f-cat" value="cabin-saunas"> Cabin Saunas</label>
         <label><input type="checkbox" class="f-cat" value="hot-tubs"> Wood Fired Hot Tubs</label>
-        <label><input type="checkbox" class="f-cat" value="chairs"> Chairs</label>
-        <label><input type="checkbox" class="f-cat" value="services"> Planning &amp; Custom</label>
       </div>
       <div class="filter-group">
         <h4>Size</h4>
@@ -163,8 +157,6 @@
       <a href="shop.html?cat=barrel-saunas">Barrel Saunas</a>
       <a href="shop.html?cat=cabin-saunas">Cabin Saunas</a>
       <a href="shop.html?cat=hot-tubs">Wood Fired Hot Tubs</a>
-      <a href="shop.html?cat=chairs">Chairs</a>
-      <a href="shop.html?cat=services">Planning &amp; Custom</a>
       <a href="shop.html">All Products</a>
     </div>
     <div class="footer__col">
@@ -210,8 +202,6 @@
   </div>
   <a class="m-link" href="shop.html?cat=barrel-saunas,cabin-saunas">Saunas</a>
   <a class="m-link" href="shop.html?cat=hot-tubs">Hot Tubs</a>
-  <a class="m-link" href="shop.html?cat=chairs">Chairs</a>
-  <a class="m-link" href="shop.html?cat=services">Services</a>
   <a class="m-link" href="about.html">Our Story</a>
   <a class="m-link" href="contact.html">Contact</a>
 </nav>
@@ -271,7 +261,7 @@ function render() {
   const sizes = checkedValues('.f-size');
   const prices = checkedValues('.f-price');
 
-  let list = PRODUCTS.slice();
+  let list = CATALOGUE.slice();
   if (cats.length) list = list.filter(p => cats.includes(p.category));
   if (sizes.length) list = list.filter(p => sizes.includes(sizeBucket(p.capacity)));
   if (prices.length) list = list.filter(p => prices.includes(priceBucket(p.price)));
@@ -283,7 +273,7 @@ function render() {
   if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
 
   document.getElementById('count').textContent =
-    `Showing ${list.length} of ${PRODUCTS.length} product${PRODUCTS.length !== 1 ? 's' : ''}`;
+    `Showing ${list.length} of ${CATALOGUE.length} product${CATALOGUE.length !== 1 ? 's' : ''}`;
 
   const grid = document.getElementById('grid');
   grid.innerHTML = list.length

@@ -339,6 +339,11 @@ const PRODUCTS = [
   }
 ];
 
+/* Categories hidden from browsing for now. Their product pages still work
+   via a direct link — empty this array to bring them back into the shop. */
+const HIDDEN_CATEGORIES = ['chairs', 'services'];
+const CATALOGUE = PRODUCTS.filter((p) => !HIDDEN_CATEGORIES.includes(p.category));
+
 /* ---------- Journal posts ---------- */
 const POSTS = [
   {
@@ -595,6 +600,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.PRODUCTS = PRODUCTS;
+window.CATALOGUE = CATALOGUE;
+window.HIDDEN_CATEGORIES = HIDDEN_CATEGORIES;
 window.POSTS = POSTS;
 window.Cart = Cart;
 window.cardHTML = cardHTML;
