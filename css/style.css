@@ -170,8 +170,12 @@ button{font-family:inherit;}
 /* ===== Hero ===== */
 .hero{position:relative;min-height:clamp(460px,76vh,720px);display:flex;align-items:center;overflow:hidden;background:var(--slate-deep);}
 .hero__media{position:absolute;inset:0;}
-.hero__media video,.hero__media img{width:100%;height:100%;object-fit:cover;}
-.hero__scrim{position:absolute;inset:0;background:linear-gradient(100deg,rgba(25,31,37,.82) 0%,rgba(25,31,37,.55) 45%,rgba(25,31,37,.2) 100%);}
+.hero__media video,.hero__media img{
+  width:100%;height:100%;object-fit:cover;
+  /* lifts the footage without re-encoding it — raise/lower brightness to taste */
+  filter:brightness(1.18) saturate(1.06);
+}
+.hero__scrim{position:absolute;inset:0;background:linear-gradient(100deg,rgba(25,31,37,.68) 0%,rgba(25,31,37,.42) 45%,rgba(25,31,37,.12) 100%);}
 .hero__inner{position:relative;max-width:var(--maxw);margin:0 auto;padding:0 28px;width:100%;}
 .hero__content{max-width:620px;color:#fff;}
 .hero .eyebrow{color:#8fd0d9;}
