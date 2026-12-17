@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Scandiihaus — product catalogue + site behaviour
+   Nordhavn — product catalogue + site behaviour
    Data is embedded so the site runs from the filesystem with no server.
    ========================================================================== */
 
