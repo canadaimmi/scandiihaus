@@ -174,17 +174,14 @@ button{font-family:inherit;}
 /* ===== Hero ===== */
 .hero{position:relative;min-height:clamp(560px,88vh,960px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--slate-deep);text-align:center;}
 .hero__media{position:absolute;inset:0;}
-/* The clip is 9:16 portrait. On mobile the viewport is close to that shape, so
-   it fills the hero. On desktop it is shown whole (contain) against a blurred
-   copy of itself, rather than cropped to a narrow band. */
-.hero__media img,.hero__media video{position:absolute;inset:0;width:100%;height:100%;}
-.hero__backdrop{
-  object-fit:cover;
-  filter:blur(34px) brightness(.62) saturate(1.1);
-  transform:scale(1.12);           /* hides the soft edges the blur creates */
-}
-.hero__video{
-  object-fit:cover;object-position:center 55%;
+.hero__media video,.hero__media img{
+  width:100%;height:100%;object-fit:cover;
+  /* Source is a 9:16 portrait phone clip, so a wide hero can only ever show a
+     horizontal band of it. 55% is the band that includes the hot tub, the deck
+     and the mountains; lower values lose the tub, higher ones crop awkwardly.
+     Tall phone screens are close to 9:16, so mobile shows nearly the whole frame. */
+  object-position:center 55%;
+  /* dusk footage, lifted slightly so it still reads under the dark scrim */
   filter:brightness(1.12) saturate(1.04);
 }
 /* even dark wash — keeps centred white type readable over any video frame */
@@ -214,18 +211,6 @@ button{font-family:inherit;}
 }
 .hero__lead + .hero__lead{margin-top:10px;}
 .hero__cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:clamp(30px,4vw,44px);}
-
-/* Desktop: show the clip whole, sitting to the right of the copy, with a
-   blurred copy of itself filling the rest rather than empty bars. */
-@media(min-width:901px){
-  .hero__video{object-fit:contain;object-position:92% center;}
-  .hero__content{max-width:46%;margin:0 auto 0 0;}
-  .hero__scrim{background:linear-gradient(90deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.16) 100%);}
-}
-/* Phone screens are close to 9:16, so the clip fills the hero on its own. */
-@media(max-width:900px){
-  .hero__backdrop{display:none;}
-}
 
 /* ===== USP strip ===== */
 .usp{background:var(--slate-deep);color:#fff;}
