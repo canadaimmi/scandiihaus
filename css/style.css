@@ -172,16 +172,27 @@ button{font-family:inherit;}
 .mobile-nav a.m-sub{padding:11px 2px;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--ink-soft);}
 
 /* ===== Hero ===== */
-.hero{position:relative;min-height:clamp(560px,88vh,960px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--slate-deep);text-align:center;}
+/* Fills the screen below the announce bar + header (~124px). svh keeps mobile
+   browser chrome from pushing the bottom of the clip out of view. */
+.hero{
+  position:relative;
+  min-height:max(520px, calc(100vh - 124px));
+  min-height:max(520px, calc(100svh - 124px));
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:var(--slate-deep);text-align:center;
+}
 .hero__media{position:absolute;inset:0;}
-.hero__media video,.hero__media img{
-  width:100%;height:100%;object-fit:cover;
-  /* Source is a 9:16 portrait phone clip, so a wide hero can only ever show a
-     horizontal band of it. 55% is the band that includes the hot tub, the deck
-     and the mountains; lower values lose the tub, higher ones crop awkwardly.
-     Tall phone screens are close to 9:16, so mobile shows nearly the whole frame. */
-  object-position:center 55%;
-  /* dusk footage, lifted slightly so it still reads under the dark scrim */
+/* The clip is pre-cropped to the smokestack cap down to the base of the tub
+   (720x884). It is shown whole and centred so none of that is lost, over a
+   blurred enlarged copy of itself that fills the rest of the screen. */
+.hero__media img,.hero__media video{position:absolute;inset:0;width:100%;height:100%;}
+.hero__backdrop{
+  object-fit:cover;
+  filter:blur(42px) brightness(.55) saturate(1.15);
+  transform:scale(1.15);           /* pushes the blur's soft edge off-screen */
+}
+.hero__video{
+  object-fit:contain;object-position:center;
   filter:brightness(1.12) saturate(1.04);
 }
 /* even dark wash — keeps centred white type readable over any video frame */
