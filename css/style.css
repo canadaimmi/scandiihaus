@@ -172,14 +172,15 @@ button{font-family:inherit;}
 .mobile-nav a.m-sub{padding:11px 2px;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--ink-soft);}
 
 /* ===== Hero ===== */
-.hero{position:relative;min-height:clamp(460px,76vh,720px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--slate-deep);text-align:center;}
+.hero{position:relative;min-height:clamp(560px,88vh,960px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--slate-deep);text-align:center;}
 .hero__media{position:absolute;inset:0;}
 .hero__media video,.hero__media img{
   width:100%;height:100%;object-fit:cover;
-  /* source is a portrait phone clip, so a wide hero only shows a horizontal
-     band of it — bias the crop above centre to favour the mountains and tub
-     rather than the middle of the frame. Adjust the percentage to re-frame. */
-  object-position:center 40%;
+  /* Source is a 9:16 portrait phone clip, so a wide hero can only ever show a
+     horizontal band of it. 55% is the band that includes the hot tub, the deck
+     and the mountains; lower values lose the tub, higher ones crop awkwardly.
+     Tall phone screens are close to 9:16, so mobile shows nearly the whole frame. */
+  object-position:center 55%;
   /* dusk footage, lifted slightly so it still reads under the dark scrim */
   filter:brightness(1.12) saturate(1.04);
 }
