@@ -182,17 +182,13 @@ button{font-family:inherit;}
   overflow:hidden;background:var(--slate-deep);text-align:center;
 }
 .hero__media{position:absolute;inset:0;}
-/* The clip is pre-cropped to the smokestack cap down to the base of the tub
-   (720x884). It is shown whole and centred so none of that is lost, over a
-   blurred enlarged copy of itself that fills the rest of the screen. */
+/* Clip is pre-cropped to the smokestack cap down to the base of the tub, so it
+   is already close to the hero's shape. Filling edge to edge at 55% keeps the
+   mountains, the string lights and the tub itself in frame — lower values lose
+   the tub, higher ones crop her head. */
 .hero__media img,.hero__media video{position:absolute;inset:0;width:100%;height:100%;}
-.hero__backdrop{
-  object-fit:cover;
-  filter:blur(42px) brightness(.55) saturate(1.15);
-  transform:scale(1.15);           /* pushes the blur's soft edge off-screen */
-}
 .hero__video{
-  object-fit:contain;object-position:center;
+  object-fit:cover;object-position:center 55%;
   filter:brightness(1.12) saturate(1.04);
 }
 /* even dark wash — keeps centred white type readable over any video frame */
