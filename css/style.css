@@ -182,14 +182,12 @@ button{font-family:inherit;}
   overflow:hidden;background:var(--slate-deep);text-align:center;
 }
 .hero__media{position:absolute;inset:0;}
-/* Clip is pre-cropped to the smokestack cap down to the base of the tub, so it
-   is already close to the hero's shape. Filling edge to edge at 55% keeps the
-   mountains, the string lights and the tub itself in frame — lower values lose
-   the tub, higher ones crop her head. */
+/* hero-loop.mp4 is rendered to 16:9, so it fills a widescreen hero with only a
+   sliver trimmed off the top and bottom. */
 .hero__media img,.hero__media video{position:absolute;inset:0;width:100%;height:100%;}
 .hero__video{
-  object-fit:cover;object-position:center 55%;
-  filter:brightness(1.12) saturate(1.04);
+  object-fit:cover;object-position:center;
+  filter:brightness(1.06) saturate(1.04);
 }
 /* even dark wash — keeps centred white type readable over any video frame */
 .hero__scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.35) 100%);}
@@ -580,6 +578,9 @@ button{font-family:inherit;}
   .product-grid.is-list .card{flex-direction:column;}
   .product-grid.is-list .card__media{flex:auto;aspect-ratio:1/1;}
   .card-panel{padding:22px;}
+  /* 16:9 clip in a full-height portrait hero would crop hard, so phones get a
+     shorter banner that suits the clip's shape */
+  .hero{min-height:max(460px,64svh);}
   .hero__cta{flex-direction:column;align-items:stretch;}
   .subscribe{flex-direction:column;gap:10px;}
   .subscribe input,.subscribe button{border-radius:var(--radius);}
