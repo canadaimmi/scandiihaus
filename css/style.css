@@ -195,13 +195,18 @@ button{font-family:inherit;}
   display:flex;flex-direction:column;align-items:center;
 }
 .hero__logo{
-  width:clamp(80px,9vw,120px);height:auto;
+  width:clamp(104px,11vw,150px);height:auto;
   margin-bottom:clamp(24px,3.6vw,40px);
-  filter:drop-shadow(0 2px 16px rgba(0,0,0,.6)) drop-shadow(0 1px 3px rgba(0,0,0,.4));
+  /* the first two white shadows thicken the fine stag strokes slightly so the
+     mark reads bolder over video; the dark ones lift it off the footage */
+  filter:drop-shadow(0 0 1px rgba(255,255,255,.95))
+         drop-shadow(0 0 1px rgba(255,255,255,.75))
+         drop-shadow(0 2px 18px rgba(0,0,0,.6))
+         drop-shadow(0 1px 3px rgba(0,0,0,.45));
 }
 .hero__title{
   font-family:var(--serif);
-  font-size:clamp(2.25rem,6vw,4rem);
+  font-size:clamp(2.6rem,6.8vw,4.6rem);
   font-weight:400;line-height:1.1;letter-spacing:-.015em;color:#fff;
   margin-bottom:clamp(20px,2.8vw,30px);
   /* soft halo plus a tight shadow — holds up over bright snow as well as dusk */
@@ -209,8 +214,8 @@ button{font-family:inherit;}
 }
 .hero__lead{
   font-family:var(--sans-alt);
-  font-size:clamp(1rem,1.5vw,1.25rem);
-  font-weight:300;line-height:1.6;letter-spacing:.07em;color:#fff;
+  font-size:clamp(1.1rem,1.75vw,1.45rem);
+  font-weight:400;line-height:1.6;letter-spacing:.07em;color:#fff;
   text-shadow:0 1px 16px rgba(0,0,0,.65), 0 1px 2px rgba(0,0,0,.4);
 }
 .hero__lead + .hero__lead{margin-top:10px;}
