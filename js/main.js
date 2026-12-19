@@ -256,7 +256,7 @@ const PRODUCTS = [
       {
         title: 'Shipping &amp; Returns',
         body:
-          'Ships free within Canada and the continental United States, typically arriving within 10 business days with tracking. Thirty-day returns in original packaging and resaleable condition; return shipping is paid by the customer. Anything that arrives damaged or faulty is replaced or refunded at no cost to you.'
+          'Ships free within the continental United States, typically arriving within 10 business days with tracking. Thirty-day returns in original packaging and resaleable condition; return shipping is paid by the customer. Anything that arrives damaged or faulty is replaced or refunded at no cost to you.'
       }
     ]
   },
