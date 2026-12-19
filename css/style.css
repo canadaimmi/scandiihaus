@@ -97,7 +97,7 @@ button{font-family:inherit;}
   display:flex;align-items:center;gap:26px;
 }
 .logo{display:flex;align-items:center;flex:0 0 auto;}
-.logo img{height:54px;width:auto;}
+.logo img{height:64px;width:auto;}
 .nav{display:flex;align-items:center;gap:30px;margin-left:8px;}
 .nav>li{position:relative;}
 .nav__link{
@@ -172,12 +172,13 @@ button{font-family:inherit;}
 .mobile-nav a.m-sub{padding:11px 2px;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--ink-soft);}
 
 /* ===== Hero ===== */
-/* Fills the screen below the announce bar + header (~124px). svh keeps mobile
-   browser chrome from pushing the bottom of the clip out of view. */
+/* Fills the screen below the announce bar + header (~134px: 64px logo + 32px
+   bar padding + the announce strip). svh keeps mobile browser chrome from
+   pushing the bottom of the clip out of view. */
 .hero{
   position:relative;
-  min-height:max(520px, calc(100vh - 124px));
-  min-height:max(520px, calc(100svh - 124px));
+  min-height:max(520px, calc(100vh - 134px));
+  min-height:max(520px, calc(100svh - 134px));
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;background:var(--slate-deep);text-align:center;
 }
@@ -643,7 +644,7 @@ button{font-family:inherit;}
 @media(max-width:640px){
   .container{padding:0 18px;}
   .header__bar{padding:12px 18px;gap:12px;}
-  .logo img{height:44px;}
+  .logo img{height:52px;}
   .collections{grid-template-columns:1fr;}
   .product-grid,.product-grid--3{grid-template-columns:1fr;}
   .testimonials{grid-template-columns:1fr;}
