@@ -87,33 +87,7 @@
 </div>
 
 <section class="section">
-  <div class="container shop">
-
-    <aside class="filters">
-      <div class="filter-group">
-        <h4>Category</h4>
-        <label><input type="checkbox" class="f-cat" value="barrel-saunas"> Barrel Saunas</label>
-        <label><input type="checkbox" class="f-cat" value="cabin-saunas"> Cabin Saunas</label>
-        <label><input type="checkbox" class="f-cat" value="hot-tubs"> Wood Fired Hot Tubs</label>
-      </div>
-      <div class="filter-group">
-        <h4>Size</h4>
-        <label><input type="checkbox" class="f-size" value="to-4"> Up to 4 Person</label>
-        <label><input type="checkbox" class="f-size" value="4-6"> 4&ndash;6 Person</label>
-        <label><input type="checkbox" class="f-size" value="6-plus"> 6+ Person</label>
-      </div>
-      <div class="filter-group">
-        <h4>Price</h4>
-        <label><input type="checkbox" class="f-price" value="under-12000"> Under $12,000</label>
-        <label><input type="checkbox" class="f-price" value="12000-16000"> $12,000 &ndash; $16,000</label>
-        <label><input type="checkbox" class="f-price" value="16000-plus"> $16,000+</label>
-      </div>
-      <div class="filter-help">
-        <h4>Need Help Choosing?</h4>
-        <p>Tell us your site and we will tell you which model actually fits &mdash; before you spend anything.</p>
-        <a href="contact.html" class="btn btn--ink btn--sm btn--block">Talk To Us</a>
-      </div>
-    </aside>
+  <div class="container">
 
     <div>
       <div class="toolbar">
@@ -135,7 +109,7 @@
           </div>
         </div>
       </div>
-      <div class="product-grid product-grid--3" id="grid"></div>
+      <div class="product-grid" id="grid"></div>
     </div>
 
   </div>
@@ -263,12 +237,12 @@ function priceBucket(price) {
   return '16000-plus';
 }
 
-const checkedValues = (sel) => [...document.querySelectorAll(sel + ':checked')].map(c => c.value);
-
+/* Filters come straight off the URL now that the sidebar is gone, so the
+   category, size and price links in the nav still work. */
 function render() {
-  const cats = checkedValues('.f-cat');
-  const sizes = checkedValues('.f-size');
-  const prices = checkedValues('.f-price');
+  const cats = initialCats;
+  const sizes = initialSize ? [initialSize] : [];
+  const prices = initialPrice ? [initialPrice] : [];
 
   let list = CATALOGUE.slice();
   if (cats.length) list = list.filter(p => cats.includes(p.category));
@@ -290,20 +264,6 @@ function render() {
     : '<p class="empty-state">No products match these filters. Try widening your selection.</p>';
 }
 
-/* apply deep-link filters */
-initialCats.forEach(c => {
-  const box = document.querySelector(`.f-cat[value="${c}"]`);
-  if (box) box.checked = true;
-});
-if (initialSize) {
-  const box = document.querySelector(`.f-size[value="${initialSize}"]`);
-  if (box) box.checked = true;
-}
-if (initialPrice) {
-  const box = document.querySelector(`.f-price[value="${initialPrice}"]`);
-  if (box) box.checked = true;
-}
-
 if (initialCats.length === 1 && TITLES[initialCats[0]]) {
   document.getElementById('shopTitle').textContent = TITLES[initialCats[0]];
   document.getElementById('crumbNow').textContent = TITLES[initialCats[0]];
@@ -312,9 +272,6 @@ if (initialCats.length === 1 && TITLES[initialCats[0]]) {
   document.getElementById('crumbNow').textContent = 'Saunas';
 }
 
-document.querySelectorAll('.f-cat, .f-size, .f-price').forEach(el =>
-  el.addEventListener('change', render)
-);
 document.getElementById('sort').addEventListener('change', render);
 
 document.getElementById('viewGrid').addEventListener('click', () => {
