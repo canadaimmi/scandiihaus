@@ -124,6 +124,131 @@ const PRODUCTS = [
     ]
   },
 
+  /* ---------- Outdoor saunas ----------
+     Twelve models mirroring the competing outdoor range, each $500 under the
+     comparable unit. PHOTOGRAPHY IS PLACEHOLDER — these reuse existing shots
+     and must be swapped for the real units before this goes live. */
+  {
+    id: 'birkedal-2',
+    name: 'Birkedal Outdoor Cabin Sauna', variant: '2 Person', capacity: '2 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: null, badgeTone: 'teal', price: 7499, compareAt: null, rating: 5, reviews: 6,
+    image: 'images/sauna-nordhavn-corner.png',
+    gallery: ['images/sauna-nordhavn-corner.png', 'images/sauna-interior-pine.png'],
+    summary: 'The smallest cabin in the range and the easiest to site — a true two-person room that fits a side yard or a narrow strip of deck without dominating it.',
+    specs: ['Seats 2 adults on a single tiered bench','Glazed front and full-height door','Thermo-treated timber shell, knotless pine lining','Suits small yards and tight access','Delivered assembled on a pallet']
+  },
+  {
+    id: 'myrdal-2-3',
+    name: 'Myrdal Outdoor Cube Sauna', variant: '2–3 Person · 7×4', capacity: '2–3 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: null, badgeTone: 'teal', price: 7799, compareAt: null, rating: 5, reviews: 9,
+    image: 'images/sauna-nordhavn-angle.png',
+    gallery: ['images/sauna-nordhavn-angle.png', 'images/sauna-interior-pine.png'],
+    summary: 'A flat-roofed cube on a 7×4 footprint. The square shape reads as architecture rather than outbuilding, and the short span means it comes up to heat quickly.',
+    specs: ['Seats 2–3 adults','7×4 ft footprint','Flat roof with full-height glazed front','Thermo-treated timber shell, knotless pine lining','Delivered assembled on a pallet']
+  },
+  {
+    id: 'granlund-3',
+    name: 'Granlund Outdoor Cabin Sauna', variant: '3 Person', capacity: '3 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: 'Popular', badgeTone: 'teal', price: 8299, compareAt: null, rating: 5, reviews: 14,
+    image: 'images/sauna-nordhavn-pavilion.png',
+    gallery: ['images/sauna-nordhavn-pavilion.png', 'images/sauna-interior-pine.png'],
+    summary: 'The size most people actually want. Three adults sit comfortably without the heat-up time or the footprint of a larger cabin, which makes it the one that leaves the workshop most often.',
+    specs: ['Seats 3 adults on tiered benches','Glazed front with full-height door','Thermo-treated timber shell, knotless pine lining','Up to temperature in roughly 30–40 minutes','Delivered assembled on a pallet']
+  },
+  {
+    id: 'tindra-4',
+    name: 'Tindra Outdoor Cube Sauna', variant: '4 Person · 7×5', capacity: '4 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: null, badgeTone: 'teal', price: 8399, compareAt: null, rating: 5, reviews: 8,
+    image: 'images/sauna-nordhavn-corner.png',
+    gallery: ['images/sauna-nordhavn-corner.png', 'images/sauna-interior-pine.png'],
+    summary: 'A foot deeper than the Myrdal, which is the difference between three people fitting and four sitting properly. Same flat-roofed cube, same quick heat.',
+    specs: ['Seats 4 adults','7×5 ft footprint','Flat roof with full-height glazed front','Thermo-treated timber shell, knotless pine lining','Delivered assembled on a pallet']
+  },
+  {
+    id: 'bergly-4-6',
+    name: 'Bergly Outdoor Cube Sauna', variant: '4–6 Person · 7×7', capacity: '4–6 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: null, badgeTone: 'teal', price: 9499, compareAt: null, rating: 5, reviews: 11,
+    image: 'images/sauna-nordhavn-angle.png',
+    gallery: ['images/sauna-nordhavn-angle.png', 'images/sauna-interior-pine.png'],
+    summary: 'The square 7×7 cube, and the first size where the room feels social rather than snug. Facing benches on both sides and the headroom to stand up between rounds.',
+    specs: ['Seats 4–6 adults on facing benches','7×7 ft footprint','Flat roof with full-height glazed front','Thermo-treated timber shell, knotless pine lining','Delivered assembled on a pallet']
+  },
+  {
+    id: 'fjellhavn-3',
+    name: 'Fjellhavn Patio Sauna', variant: '3 Person', capacity: '3 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: null, badgeTone: 'teal', price: 10499, compareAt: null, rating: 5, reviews: 7,
+    image: 'images/sauna-nordhavn-pavilion.png',
+    gallery: ['images/sauna-nordhavn-pavilion.png', 'images/sauna-interior-barrel.png'],
+    summary: 'Built to sit on a patio rather than at the bottom of the garden — a tighter, better-finished shell than the yard cabins, meant to be looked at from the house.',
+    specs: ['Seats 3 adults','Patio-grade exterior finish','Thermo-treated timber shell, knotless pine lining','Compact footprint for terraces and decks','Delivered assembled on a pallet']
+  },
+  {
+    id: 'storvik-3-4',
+    name: 'Storvik Patio Sauna', variant: '3–4 Person', capacity: '3–4 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: null, badgeTone: 'teal', price: 13499, compareAt: null, rating: 5, reviews: 5,
+    image: 'images/sauna-nordhavn-corner.png',
+    gallery: ['images/sauna-nordhavn-corner.png', 'images/sauna-interior-pine.png'],
+    summary: 'The Fjellhavn stretched by a bench length. Four can use it without anyone perching on the step, and the extra glazing makes it considerably lighter inside.',
+    specs: ['Seats 3–4 adults on tiered benches','Extended glazing to the front elevation','Patio-grade exterior finish','Thermo-treated timber shell, knotless pine lining','Delivered assembled on a pallet']
+  },
+  {
+    id: 'nordlys-4',
+    name: 'Nordlys Outdoor Sauna', variant: '4 Person', capacity: '4 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: null, badgeTone: 'teal', price: 13499, compareAt: null, rating: 5, reviews: 10,
+    image: 'images/sauna-nordhavn-angle.png',
+    gallery: ['images/sauna-nordhavn-angle.png', 'images/sauna-interior-pine.png'],
+    summary: 'A longer, lower building than the cubes, with the bench running the full length of one wall. The proportions suit a lawn or a shoreline better than a terrace.',
+    specs: ['Seats 4 adults along a full-length bench','Low-profile roofline','Thermo-treated timber shell, knotless pine lining','Backlit bench detail','Delivered assembled on a pallet']
+  },
+  {
+    id: 'solvik-4-5',
+    name: 'Solvik Patio Sauna', variant: '4–5 Person', capacity: '4–5 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: null, badgeTone: 'teal', price: 14499, compareAt: null, rating: 5, reviews: 6,
+    image: 'images/sauna-nordhavn-pavilion.png',
+    gallery: ['images/sauna-nordhavn-pavilion.png', 'images/sauna-interior-pine.png'],
+    summary: 'Five adults, a proper changing bench, and room to keep towels and a stack of wood inside. The point at which a sauna stops being a cabin and starts being a room.',
+    specs: ['Seats 4–5 adults on tiered benches','Internal changing and storage area','Patio-grade exterior finish','Thermo-treated timber shell, knotless pine lining','Delivered assembled on a pallet']
+  },
+  {
+    id: 'kveldsol-3',
+    name: 'Kveldsol Outdoor Sauna', variant: '3 Person', capacity: '3 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: null, badgeTone: 'teal', price: 14999, compareAt: null, rating: 5, reviews: 4,
+    image: 'images/sauna-nordhavn-corner.png',
+    gallery: ['images/sauna-nordhavn-corner.png', 'images/sauna-interior-barrel.png'],
+    summary: 'Three people, but specified well above the smaller cabins — heavier glazing, deeper benches, a better stove. Bought for the finish rather than the capacity.',
+    specs: ['Seats 3 adults on deep tiered benches','Heavier glazing and upgraded ironmongery','Upgraded stove and stone cradle','Thermo-treated timber shell, knotless pine lining','Delivered assembled on a pallet']
+  },
+  {
+    id: 'rundvik-6-8',
+    name: 'Rundvik Round Cabin Sauna', variant: '6–8 Person', capacity: '6–8 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: 'Flagship', badgeTone: 'slate', price: 18499, compareAt: null, rating: 5, reviews: 3,
+    image: 'images/sauna-cedarhavn-barrel.png',
+    gallery: ['images/sauna-cedarhavn-barrel.png', 'images/sauna-interior-barrel.png'],
+    summary: 'A round building rather than a barrel — curved walls, a flat floor, benches following the circumference, so eight people sit facing one another instead of in rows.',
+    specs: ['Seats 6–8 adults on a curved bench','Round plan with a flat floor','Large-capacity stove','Thermo-treated timber shell, knotless pine lining','Delivered assembled on a pallet']
+  },
+  {
+    id: 'vinterly-4',
+    name: 'Vinterly Outdoor Sauna', variant: '4 Person', capacity: '4 Person',
+    category: 'outdoor-saunas', categoryLabel: 'Outdoor Saunas',
+    badge: null, badgeTone: 'teal', price: 18499, compareAt: null, rating: 5, reviews: 3,
+    image: 'images/sauna-nordhavn-pavilion.png',
+    gallery: ['images/sauna-nordhavn-pavilion.png', 'images/sauna-interior-pine.png'],
+    summary: 'The longest building in the outdoor range. Four on the bench, a separate vestibule for boots and coats, and the insulation to be used right through a hard winter.',
+    specs: ['Seats 4 adults with a separate vestibule','Longest footprint in the outdoor range','Upgraded insulation for winter use','Thermo-treated timber shell, knotless pine lining','Delivered assembled on a pallet']
+  },
+
   /* ---------- Wood-fired hot tubs ---------- */
   {
     id: 'eco-lux-5-6',
